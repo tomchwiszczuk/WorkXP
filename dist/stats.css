@@ -1,56 +1,25 @@
-/* Three balanced statistics in the main version; Index2 keeps its original layout. */
-.goals-band .goals-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+/* Main version: icons align with the headline figures. Index2 is preserved. */
+.goals-band .goals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.goals-band .stat { display: grid; grid-template-columns: 48px max-content; grid-template-rows: auto auto; justify-content: center; align-items: center; column-gap: 18px; min-width: 0; padding: 8px 24px; text-align: left; border-left: 1px solid #cddce8; }
+.goals-band .stat:first-child { border-left: 0; }
+.goals-band .stat strong { grid-column: 2; grid-row: 1; white-space: nowrap; }
+.goals-band .stat p { grid-column: 2; grid-row: 2; max-width: none; }
+.stat-icon { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 48px; height: 48px; color: white; background: var(--navy); border: 3px solid white; border-radius: 50%; }
+.stat-icon-orange { background: var(--orange); }
+.stat-icon-teal { background: var(--teal); }
+.stat-icon svg { width: 24px; height: 24px; stroke-width: 1.7; }
+@media (max-width: 1099px) {
+  .goals-band .stat { grid-template-columns: 40px minmax(0, 1fr); justify-content: start; column-gap: 14px; padding-inline: 20px; }
+  .goals-band .stat:first-child { padding-left: 0; }
+  .goals-band .stat strong { font-size: 34px; text-align: left; }
+  .stat-icon { width: 40px; height: 40px; }
+  .stat-icon svg { width: 22px; height: 22px; }
 }
-
-.goals-band .stat {
-  min-width: 0;
-  padding: 8px 24px;
-  text-align: center;
-  border-left: 1px solid #cddce8;
-}
-
-.goals-band .stat:first-child {
-  border-left: 0;
-}
-
-.goals-band .stat p {
-  max-width: none;
-}
-
 @media (max-width: 767px) {
-  .goals-band .goals-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .goals-band .stat {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-    padding: 16px 0;
-    border-left: 0;
-    border-top: 1px solid #cddce8;
-    text-align: left;
-  }
-
-  .goals-band .stat:first-child {
-    border-top: 0;
-  }
-
-  .goals-band .stat strong {
-    font-size: clamp(26px, 7vw, 34px);
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .goals-band .stat strong span {
-    font-size: .75em;
-  }
-
-  .goals-band .stat p {
-    margin: 0;
-    font-size: 14px;
-  }
+  .goals-band .goals-grid { grid-template-columns: 1fr; }
+  .goals-band .stat { grid-template-columns: 40px minmax(0, 1fr); gap: 0 16px; padding: 18px 0; border-left: 0; border-top: 1px solid #cddce8; }
+  .goals-band .stat:first-child { border-top: 0; }
+  .goals-band .stat strong { font-size: 30px; line-height: 1.25; }
+  .goals-band .stat strong span { font-size: .75em; }
+  .goals-band .stat p { margin: 3px 0 0; font-size: 14px; }
 }

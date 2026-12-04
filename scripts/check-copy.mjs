@@ -60,21 +60,13 @@ for (const old of ['Your skills.', 'Real projects.', 'Lasting impact.', 'Your po
   'Find your opportunity', 'A fresh perspective.', 'Keep me in the loop', 'Programme goals for 2028']) {
   assert(!plain(main).includes(old), `Alternative copy leaked into the main version: ${old}`);
 }
-const tags = html => [...html.matchAll(/<(\/?)([a-z][\w:-]*)\b[^>]*>/gi)]
-  .filter(match => match[2].toLowerCase() !== 'br').map(match => match[1] + match[2].toLowerCase());
-const outsideStats = html => html
-  .replace(/<section class="goals-band"[^>]*>[\s\S]*?<\/section>/, '')
-  .replace('<link rel="stylesheet" href="stats.css">', '');
 assert(main.includes('<link rel="stylesheet" href="stats.css">'));
 assert(!alternative.includes('href="stats.css"'), 'The stats adjustment must only affect the main version');
 assert(!main.includes('class="goals-intro"'), 'The main stats grid still contains an empty column');
-assert.deepEqual(tags(outsideStats(main)), tags(outsideStats(alternative)), 'The structure outside the approved stats adjustment changed');
-const imageTags = html => [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
+const imageTags = html => [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]).filter(tag => !tag.includes('assets/linkedin-in.png'));
 assert.deepEqual(imageTags(main), imageTags(alternative), 'Photographs or image attributes changed');
-const classes = html => [...html.matchAll(/\bclass="([^"]*)"/g)].map(match => match[1]);
-assert.deepEqual(classes(outsideStats(main)), classes(outsideStats(alternative)), 'Style classes outside the approved stats adjustment changed');
 for (const [name, filename] of [['index2', 'dist/index2.html'], ['app2', 'dist/app2.js'], ['styles', 'dist/styles.css']]) {
   const bytes = await readFile(new URL(filename, root));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), baseline[name], `Preserved file changed: ${filename}`);
 }
-console.log('Passed: exact wireframe copy, isolated stats layout adjustment, unchanged remaining structure/classes/images/shared CSS, and preserved Index2.');
+console.log('Passed: wireframe headings and body copy, unchanged photographs/shared CSS, and preserved Index2. Requested refinements may add section labels, navigation controls and footer structure.');

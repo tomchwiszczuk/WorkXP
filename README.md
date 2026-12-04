@@ -7,7 +7,7 @@ Responsive English homepage prototype built with HTML, CSS and JavaScript. Inclu
 - `/` or `/index.html`: main version, using the exact text supplied in the desktop wireframe. Intentional source wording and punctuation are preserved.
 - `/index2.html`: preserved alternative with the earlier editorial copy and its original dialog content.
 
-Both versions share the original stylesheet, photographs and branding. The main version uses wireframe copy and a dedicated `stats.css` adjustment: three equal statistics columns on larger screens, balanced value/label rows on mobile, and no empty introductory column. Index2 keeps its original layout. Other section structures and style classes remain unchanged; line wrapping and content height naturally depend on text length. Additional text slots reuse wireframe wording. The Matrix Internet credit is retained in both versions.
+Both versions share the original stylesheet, photographs and branding. The main version preserves the wireframe headings and body copy, with the requested section labels and interface refinements in `stats.css` and `refinements.css`: aligned statistics, responsive left alignment, News and Case Studies carousels, a newsletter envelope and the corrected footer. Index2 keeps its original layout and wording. The Matrix Internet credit is retained in both versions.
 
 The reference copy is in `content/wireframe-copy.json`; the supplied `Home_Desktop.jpg` screenshot takes precedence over the earlier Figma export where they differ. Source documents and screenshots are not included in the repository.
 
@@ -33,7 +33,7 @@ Alternatively, open `dist/index.html` directly or serve `dist/` with another sta
 npm run check
 ```
 
-Checks local asset references, HTML anchor targets and IDs, duplicate photos, the agency credit and JavaScript syntax. Also checks the main version against the wireframe text and verifies that the alternative, stylesheet, photographs, structural tags and CSS classes were preserved. These checks do not replace browser testing.
+Checks local asset references, HTML anchor targets and IDs, duplicate photos, the agency credit and JavaScript syntax. Also checks the main headings and body copy against the wireframe and verifies that the alternative, shared stylesheet and supplied photographs were preserved. Requested labels, controls and footer additions are allowed.
 
 ## Project structure
 
@@ -43,6 +43,7 @@ dist/
   index2.html        Preserved alternative copy
   styles.css         Responsive styles
   stats.css          Main-version statistics layout
+  refinements.css    Main-version carousels, newsletter and footer
   app.js             Main-version interactions and dialog copy
   app2.js            Preserved alternative interactions
   assets/            Logo, photographs, font and font license
@@ -68,6 +69,7 @@ The local `.gitignore` excludes research, Figma browser profiles, export-only HT
 - Main-version statistics and placeholder stories reproduce the wireframe. The alternative retains the previous wording, including its programme-target labels.
 - The Portal and Playbook are future resources; their dialogs explain their status.
 - The homepage uses no backend, analytics, tracking scripts or cookies.
+- News and Case Studies have looping, keyboard- and touch-operable carousels. The footer's LinkedIn mark has no destination, as requested.
 - Images are illustrative supplied assets; they do not establish that pictured people participated in WorkXP.
 - Final contact details, article copy and policy content remain to be supplied before launch.
 
@@ -75,6 +77,8 @@ The local `.gitignore` excludes research, Figma browser profiles, export-only HT
 
 Nunito Sans, navy `#07407B`, orange `#F2571F`, a gradient through `#EC6A3A` to `#FF895F`, pale blue `#EDF5FC` and restrained teal `#167D8D`. Primary buttons use a darker orange for readable white labels.
 
-Nunito Sans license: `dist/assets/nunito-sans-OFL.txt`.
+Nunito Sans license: `dist/assets/nunito-sans-OFL.txt`. The main-version statistics use rounded outline icons in navy, orange and teal badges. The handshake and monitor are from Lucide (`dist/assets/lucide-LICENSE.txt`); the globe reuses the site's existing SVG icon.
+
+The unmodified LinkedIn [in] mark in `dist/assets/linkedin-in.png` comes from LinkedIn's [official brand download](https://brand.linkedin.com/downloads) (`LI-In-Bug.png`). It keeps its original colors and aspect ratio. LinkedIn logo © LinkedIn Corporation.
 
 The footer links to [Matrix Internet](https://www.matrixinternet.ie/) with the credit “Designed & Developed by Matrix Internet”.

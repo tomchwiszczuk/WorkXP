@@ -29,17 +29,17 @@ document.addEventListener('keydown', event => {
 window.matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
 
 const details = {
-  "learner": {"kicker": "WorkXP Europe", "title": "For Learners (16-30)", "image": "workxp3", "text": "Get real digital portfolio experience working on live charity projects - zero cost, inclusive, and fully remote.", "action": "Get Involved →"},
-  "ngo": {"kicker": "WorkXP Europe", "title": "For NGOs & Charities", "image": "charity-volunteers", "text": "Get free digital support - web, UX, communications - from mentored student squads.", "action": "Get Involved →"},
-  "educator": {"kicker": "WorkXP Europe", "title": "For VET Educators & Schools", "image": "workxp6", "text": "Bring practical. cross-border work experience to your students.", "action": "Get Involved →"},
-  "resources": {"kicker": "WorkXP Europe", "title": "Resources", "text": "Get updates on upcoming sprints, the European Playbook and the future WorkXP Europe Portal", "action": "Subscribe to the email →"},
-  "portal": {"kicker": "WorkXP Europe", "title": "Portal", "text": "Get updates on upcoming sprints, the European Playbook and the future WorkXP Europe Portal", "action": "Subscribe to the email →"},
+  "learner": {"kicker": "Build your portfolio", "title": "For Learners (16-30)", "image": "workxp3", "text": "Get real digital portfolio experience working on live charity projects - zero cost, inclusive, and fully remote.", "action": "Get Involved →"},
+  "ngo": {"kicker": "Support your mission", "title": "For NGOs & Charities", "image": "charity-volunteers", "text": "Get free digital support - web, UX, communications - from mentored student squads.", "action": "Get Involved →"},
+  "educator": {"kicker": "Connect your classroom", "title": "For VET Educators & Schools", "image": "workxp6", "text": "Bring practical. cross-border work experience to your students.", "action": "Get Involved →"},
+  "resources": {"kicker": "Explore and learn", "title": "Resources", "text": "Get updates on upcoming sprints, the European Playbook and the future WorkXP Europe Portal", "action": "Subscribe to the email →"},
+  "portal": {"kicker": "Your next connection", "title": "Portal", "text": "Get updates on upcoming sprints, the European Playbook and the future WorkXP Europe Portal", "action": "Subscribe to the email →"},
   "news-experience": {"kicker": "News", "title": "See the latest success!", "image": "outdoor-learners", "text": "Short engaging introduction to who and what was was involved and what they achieved."},
   "news-purpose": {"kicker": "News", "title": "See the latest success!", "image": "workxp4", "text": "Short engaging introduction to who and what was was involved and what they achieved."},
   "news-together": {"kicker": "News", "title": "See the latest success!", "image": "community-hands", "text": "Short engaging introduction to who and what was was involved and what they achieved."},
   "story-team": {"kicker": "WorkXP Europe", "title": "Case Study One", "image": "park-volunteers", "text": "Description of the case study here for the user. Containing a short a descriptive engaging piece about the case study that the user will want to read more about."},
   "story-skills": {"kicker": "WorkXP Europe", "title": "Case Study Two", "image": "workxp2", "text": "Description of the case study here for the user. Containing a short a descriptive engaging piece about the case study that the user will want to read more about."},
-  "contact": {"kicker": "WorkXP Europe", "title": "Contact", "text": "WorkXP Europe brings together learners, NGOs and VET educators to create a real-world digital impact.", "action": "Get Involved Here →", "target": "#get-involved"},
+  "contact": {"kicker": "Let’s talk", "title": "Contact", "text": "WorkXP Europe brings together learners, NGOs and VET educators to create a real-world digital impact.", "action": "Get Involved Here →", "target": "#get-involved"},
   privacy: { kicker: 'Prototype privacy information', title: 'Your information stays with you.', text: 'This local prototype does not send, save or collect the email address entered in the newsletter form. The subscription interaction is a demonstration. The final privacy policy and consent wording will be supplied before a live subscription service is connected.' },
   cookies: { kicker: 'Prototype cookie information', title: 'A simple, local preview.', text: 'This prototype does not set cookies, use analytics or load external tracking scripts. Images, fonts and interface assets are served locally. The live website’s cookie information will reflect the services used at launch.' },
   accessibility: { kicker: 'Accessibility', title: 'Designed to welcome more people.', text: 'This prototype includes keyboard navigation, visible focus indicators, image descriptions, labelled forms and support for reduced motion. You can use Escape to close a dialog or the mobile navigation. Accessibility review and final statement content will be completed for the live website.' }
@@ -47,7 +47,7 @@ const details = {
 
 function openDialog(key, trigger) {
   if (key === 'all-news') {
-    dialogBody.innerHTML = '<div class="dialog-copy"><p class="eyebrow">WorkXP Europe</p><h2 id="dialog-title">News</h2><p></p><div class="dialog-list"><button data-dialog="news-experience">See the latest success!</button><button data-dialog="news-purpose">See the latest success!</button><button data-dialog="news-together">See the latest success!</button></div></div>';
+    dialogBody.innerHTML = '<div class="dialog-copy"><p class="eyebrow">What’s happening</p><h2 id="dialog-title">News</h2><p></p><div class="dialog-list"><button data-dialog="news-experience">See the latest success!</button><button data-dialog="news-purpose">See the latest success!</button><button data-dialog="news-together">See the latest success!</button></div></div>';
   } else {
     const item = details[key];
     if (!item) return;
@@ -88,3 +88,58 @@ document.querySelector('#newsletter-form').addEventListener('submit', event => {
   message.focus({ preventScroll: true });
 });
 document.querySelector('#current-year').textContent = String(new Date().getFullYear());
+
+document.querySelectorAll('[data-carousel]').forEach(carousel => {
+  const track = carousel.querySelector('.carousel-track');
+  const originals = [...track.children];
+  const count = originals.length;
+  const counter = carousel.querySelector('[data-carousel-count]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let active = count;
+  let settleTimer;
+  let moving = false;
+  const clone = card => {
+    const copy = card.cloneNode(true);
+    copy.dataset.carouselClone = '';
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('button,a,input,[tabindex]').forEach(el => el.tabIndex = -1);
+    return copy;
+  };
+  track.prepend(...originals.map(clone));
+  track.append(...originals.map(clone));
+  const cards = [...track.children];
+  const updateCount = () => { counter.textContent = `${String((active % count) + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`; };
+  const jump = () => {
+    track.scrollTo({ left: cards[active].offsetLeft, behavior: 'instant' });
+    updateCount();
+  };
+  const settle = () => {
+    active = cards.reduce((best, card, i) => Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(cards[best].offsetLeft - track.scrollLeft) ? i : best, 0);
+    if (active < count) { active += count; jump(); }
+    else if (active >= count * 2) { active -= count; jump(); }
+    updateCount();
+    moving = false;
+  };
+  const move = direction => {
+    if (moving) return;
+    moving = true;
+    active += direction;
+    track.scrollTo({ left: cards[active].offsetLeft, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    updateCount();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 550);
+  };
+  carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => move(-1));
+  carousel.querySelector('[data-carousel-next]').addEventListener('click', () => move(1));
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  track.addEventListener('scroll', () => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 140);
+  }, { passive: true });
+  new ResizeObserver(() => { active = count + active % count; jump(); }).observe(track);
+  document.fonts.ready.then(jump);
+});
