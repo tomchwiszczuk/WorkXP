@@ -1,0 +1,56 @@
+/* Three balanced statistics in the main version; Index2 keeps its original layout. */
+.goals-band .goals-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.goals-band .stat {
+  min-width: 0;
+  padding: 8px 24px;
+  text-align: center;
+  border-left: 1px solid #cddce8;
+}
+
+.goals-band .stat:first-child {
+  border-left: 0;
+}
+
+.goals-band .stat p {
+  max-width: none;
+}
+
+@media (max-width: 767px) {
+  .goals-band .goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .goals-band .stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-left: 0;
+    border-top: 1px solid #cddce8;
+    text-align: left;
+  }
+
+  .goals-band .stat:first-child {
+    border-top: 0;
+  }
+
+  .goals-band .stat strong {
+    font-size: clamp(26px, 7vw, 34px);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .goals-band .stat strong span {
+    font-size: .75em;
+  }
+
+  .goals-band .stat p {
+    margin: 0;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "workxp-europe-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive WorkXP Europe homepage prototype",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "check:copy": "node scripts/check-copy.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

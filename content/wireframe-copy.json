@@ -1,0 +1,101 @@
+{
+  "source": "Home_Desktop.jpg supplied by the user; checked against the original WorkXP.fig wireframe. The supplied screenshot takes precedence where it differs.",
+  "hero": {
+    "title": "Real digital experience for a more inclusive, impactful Europe",
+    "description": "WorkXp Europe runs 6-8 week remote Tech4Good sprints, where young people, NGOs and VET schools work together on real, social-impact digital projects.",
+    "primary": "Get Involved →",
+    "secondary": "How It Works"
+  },
+  "stats": [
+    {
+      "value": "20+",
+      "label": "NGOs"
+    },
+    {
+      "value": "4",
+      "label": "European Countries"
+    },
+    {
+      "value": "6-8 Weeks",
+      "label": "Remote Sprints"
+    }
+  ],
+  "audiences": {
+    "title": "Who Is It For?",
+    "description": "WorkXP Europe brings together learners, NGOs and VET educators to create a real-world digital impact.",
+    "cards": [
+      {
+        "title": "For Learners (16-30)",
+        "description": "Get real digital portfolio experience working on live charity projects - zero cost, inclusive, and fully remote."
+      },
+      {
+        "title": "For NGOs & Charities",
+        "description": "Get free digital support - web, UX, communications - from mentored student squads."
+      },
+      {
+        "title": "For VET Educators & Schools",
+        "description": "Bring practical. cross-border work experience to your students."
+      }
+    ]
+  },
+  "process": {
+    "title": "How It Works",
+    "description": "WorkXP provides a simple proven process interest into real impact.",
+    "steps": [
+      {
+        "title": "Express Interest",
+        "description": "Tell us who you are and what you’re looking for through our short Get Involved form."
+      },
+      {
+        "title": "Join a Squad",
+        "description": "We match learners, NGOs and VET schools across Europe and set you up for the design sprint."
+      },
+      {
+        "title": "Deliver a Project",
+        "description": "Work together remotely for 6-8 weeks to create needed and practical digital solutions for charities. Everyone benefits!"
+      }
+    ],
+    "action": "Get Involved Here →"
+  },
+  "news": {
+    "title": "News",
+    "all": "See all News →",
+    "cardTitle": "See the latest success!",
+    "description": "Short engaging introduction to who and what was was involved and what they achieved.",
+    "action": "Read more →"
+  },
+  "stories": {
+    "title": "Case Studies",
+    "all": "See all Case Studies →",
+    "titles": [
+      "Case Study One",
+      "Case Study Two"
+    ],
+    "author": "WorkXP Europe",
+    "description": "Description of the case study here for the user. Containing a short a descriptive engaging piece about the case study that the user will want to read more about.",
+    "action": "Read More →"
+  },
+  "newsletter": {
+    "title": "Stay in the loop",
+    "description": "Get updates on upcoming sprints, the European Playbook and the future WorkXP Europe Portal",
+    "placeholder": "Enter your email address",
+    "consent": "I agree to receive email updates from WorkXP Europe and understand my data will be processed in line with the Privacy Policy and GDPR.",
+    "action": "Subscribe to the email →"
+  },
+  "footer": {
+    "funding": "WorkXp Europe is co-funded by the European Erasmus+ Programme of the European Union with the coordination of the European Education and Culture Executive Agency (EACEA).",
+    "links": [
+      "Quick Links",
+      "About",
+      "Get Involved",
+      "Resources",
+      "Insights",
+      "Contact",
+      "Legal",
+      "Privacy Policy",
+      "Cookie Policy",
+      "Accessibility",
+      "Follow Us"
+    ]
+  }
+}

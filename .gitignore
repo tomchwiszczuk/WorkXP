@@ -1,0 +1,20 @@
+# Local research, Figma capture profiles and export-only pages
+/analysis-workxp/
+/figma-export/
+/dist/figma-*.html
+
+# Generated handoff archives and checks
+/output/
+/qa/
+/tmp/
+*.log
+
+# Dependencies, local settings and operating system files
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
