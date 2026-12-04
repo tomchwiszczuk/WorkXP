@@ -48,6 +48,8 @@ const details = {
 function openDialog(key, trigger) {
   if (key === 'all-news') {
     dialogBody.innerHTML = '<div class="dialog-copy"><p class="eyebrow">What’s happening</p><h2 id="dialog-title">News</h2><p></p><div class="dialog-list"><button data-dialog="news-experience">See the latest success!</button><button data-dialog="news-purpose">See the latest success!</button><button data-dialog="news-together">See the latest success!</button></div></div>';
+  } else if (key === 'all-stories') {
+    dialogBody.innerHTML = '<div class="dialog-copy"><p class="eyebrow">WorkXP Europe</p><h2 id="dialog-title">Case Studies</h2><div class="dialog-list"><button data-dialog="story-team">Case Study One</button><button data-dialog="story-skills">Case Study Two</button></div></div>';
   } else {
     const item = details[key];
     if (!item) return;
