@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../dist/', import.meta.url));
+const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.argv[2] || process.env.PORT || 4173);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   console.error('Choose a port between 1 and 65535. Example: npm run dev -- 4174');

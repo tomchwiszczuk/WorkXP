@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const copy = JSON.parse(await readFile(new URL('content/wireframe-copy.json', root), 'utf8'));
 const baseline = JSON.parse(await readFile(new URL('content/version-baselines.json', root), 'utf8'));
-const main = await readFile(new URL('dist/index.html', root), 'utf8');
-const alternative = await readFile(new URL('dist/index2.html', root), 'utf8');
+const main = await readFile(new URL('index.html', root), 'utf8');
+const alternative = await readFile(new URL('index2.html', root), 'utf8');
 const plain = value => value.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 function byId(id) {
   const match = main.match(new RegExp(`<([a-z0-9]+)\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/\\1>`, 'i'));
@@ -65,7 +65,7 @@ assert(!alternative.includes('href="stats.css"'), 'The stats adjustment must onl
 assert(!main.includes('class="goals-intro"'), 'The main stats grid still contains an empty column');
 const imageTags = html => [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]).filter(tag => !tag.includes('assets/linkedin-in.png'));
 assert.deepEqual(imageTags(main), imageTags(alternative), 'Photographs or image attributes changed');
-for (const [name, filename] of [['index2', 'dist/index2.html'], ['app2', 'dist/app2.js'], ['styles', 'dist/styles.css']]) {
+for (const [name, filename] of [['index2', 'index2.html'], ['app2', 'app2.js'], ['styles', 'styles.css']]) {
   const bytes = await readFile(new URL(filename, root));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), baseline[name], `Preserved file changed: ${filename}`);
 }

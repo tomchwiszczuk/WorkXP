@@ -1,7 +1,7 @@
 # Local research, Figma capture profiles and export-only pages
 /analysis-workxp/
 /figma-export/
-/dist/figma-*.html
+/figma-*.html
 
 # Generated handoff archives and checks
 /output/

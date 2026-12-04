@@ -25,7 +25,7 @@ Open http://127.0.0.1:4173/. To use another port:
 npm run dev -- 4174
 ```
 
-Alternatively, open `dist/index.html` directly or serve `dist/` with another static web server.
+Alternatively, open `index.html` directly or serve the repository root with another static web server.
 
 ## Check the project
 
@@ -38,15 +38,14 @@ Checks local asset references, HTML anchor targets and IDs, duplicate photos, th
 ## Project structure
 
 ```text
-dist/
-  index.html         Main homepage: wireframe copy
-  index2.html        Preserved alternative copy
-  styles.css         Responsive styles
-  stats.css          Main-version statistics layout
-  refinements.css    Main-version carousels, newsletter and footer
-  app.js             Main-version interactions and dialog copy
-  app2.js            Preserved alternative interactions
-  assets/            Logo, photographs, font and font license
+index.html         Main homepage: wireframe copy
+index2.html        Preserved alternative copy
+styles.css         Responsive styles
+stats.css          Main-version statistics layout
+refinements.css    Main-version carousels, newsletter and footer
+app.js             Main-version interactions and dialog copy
+app2.js            Preserved alternative interactions
+assets/            Logo, photographs, font and font license
 content/
   wireframe-copy.json       Reference text supplied in the wireframe
   version-baselines.json   Preservation checks for the alternative and CSS
@@ -59,7 +58,7 @@ package.json
 README.md
 ```
 
-Upload this structure to the root of a GitHub repository. The website files live in `dist/`; configure any static hosting service to use that folder without a build command. Repository creation, pushing and publishing are separate steps.
+Upload this structure to the root of a GitHub repository. The website files live in the repository root; static hosting (e.g. Netlify) needs no build command and no publish directory. Repository creation, pushing and publishing are separate steps.
 
 The local `.gitignore` excludes research, Figma browser profiles, export-only HTML, generated ZIP files and local settings. The prepared GitHub ZIP includes only the website and the files listed above. It does not include Git history or source documents.
 
@@ -77,8 +76,8 @@ The local `.gitignore` excludes research, Figma browser profiles, export-only HT
 
 Nunito Sans, navy `#07407B`, orange `#F2571F`, a gradient through `#EC6A3A` to `#FF895F`, pale blue `#EDF5FC` and restrained teal `#167D8D`. Primary buttons use a darker orange for readable white labels.
 
-Nunito Sans license: `dist/assets/nunito-sans-OFL.txt`. The main-version statistics use rounded outline icons in navy, orange and teal badges. The handshake and monitor are from Lucide (`dist/assets/lucide-LICENSE.txt`); the globe reuses the site's existing SVG icon.
+Nunito Sans license: `assets/nunito-sans-OFL.txt`. The main-version statistics use rounded outline icons in navy, orange and teal badges. The handshake and monitor are from Lucide (`assets/lucide-LICENSE.txt`); the globe reuses the site's existing SVG icon.
 
-The unmodified LinkedIn [in] mark in `dist/assets/linkedin-in.png` comes from LinkedIn's [official brand download](https://brand.linkedin.com/downloads) (`LI-In-Bug.png`). It keeps its original colors and aspect ratio. LinkedIn logo © LinkedIn Corporation.
+The unmodified LinkedIn [in] mark in `assets/linkedin-in.png` comes from LinkedIn's [official brand download](https://brand.linkedin.com/downloads) (`LI-In-Bug.png`). It keeps its original colors and aspect ratio. LinkedIn logo © LinkedIn Corporation.
 
 The footer links to [Matrix Internet](https://www.matrixinternet.ie/) with the credit “Designed & Developed by Matrix Internet”.
