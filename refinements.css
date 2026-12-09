@@ -2,8 +2,7 @@
 .carousel-track::-webkit-scrollbar { display: none; }
 .carousel-track > article { flex-shrink: 0; scroll-snap-align: start; }
 .news-grid > article { flex-basis: calc((100% - 56px) / 3); }
-.stories-grid > article { flex-basis: calc((100% - 28px) * 5 / 9); }
-.stories-grid > .story-secondary { flex-basis: calc((100% - 28px) * 4 / 9); }
+.stories-grid > article, .stories-grid > .story-secondary { flex-basis: calc((100% - 28px) / 2); }
 .carousel-controls { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 26px; }
 .carousel-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .carousel-buttons { display: flex; gap: 10px; }
@@ -21,6 +20,7 @@
 .linkedin-icon img { width: auto; height: 36px; }
 @media (max-width: 1099px) and (min-width: 768px) {
   .news-grid > article { flex-basis: calc((100% - 20px) / 2); }
+  .stories-grid > article, .stories-grid > .story-secondary { flex-basis: calc((100% - 20px) / 2); }
   .carousel-track { gap: 20px; }
   .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .footer-europe { grid-column: 2 / 4; }
@@ -40,3 +40,42 @@
   .footer-europe { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
+
+/* Client review: stronger brand colour, clearer hierarchy and text-led stories. */
+.audiences .section-description { max-width: none; margin-top: 18px; font-size: 18px; line-height: 1.7; }
+.process-section { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(120deg, #07407b 0%, #103255 100%); }
+.process-section::before { content: ""; position: absolute; z-index: -1; top: -270px; right: -200px; width: 650px; height: 650px; border: 1px solid #ffffff15; border-radius: 50%; box-shadow: 0 0 0 70px #ffffff04, 0 0 0 140px #ffffff03; pointer-events: none; }
+.process-section h2, .process-section h3 { color: white; }
+.process-section p { color: #dce9f5; }
+.process-section .eyebrow { color: #ffbf98; }
+.process-section .step-number { color: var(--navy); background: #ffceb0; border-color: #ffceb0; }
+.process-section .process-grid li:not(:last-child)::after { border-color: #aec8de70; }
+.process-section .process-bottom { border-color: #aec8de50; }
+.process-section .process-bottom .button { background: white; color: var(--navy); }
+.process-section .process-bottom .button:hover { background: #ffdfca; }
+.process-section :focus-visible { outline-color: #ffceb0; }
+.newsletter-section { background: linear-gradient(115deg, #ffd7bc 0%, #ffbc93 100%); }
+.newsletter-section p, .newsletter-section .consent { color: var(--ink); }
+.newsletter-section .email-row input { border-color: #a96545; }
+.newsletter-section .email-row .button { background: var(--navy); color: white; }
+.newsletter-section .email-row .button:hover { background: #123b61; }
+.newsletter-section :focus-visible { outline-color: var(--navy); }
+.stories-section .story-card { min-height: 310px; align-items: stretch; background: #f0f5fa; border: 1px solid #d4e1ec; }
+.stories-section .story-card.story-secondary { background: #fff2e8; border-color: #f1d8c6; }
+.stories-section .story-card::after { content: none; }
+.stories-section .story-content { display: flex; flex-direction: column; width: 100%; padding: 30px; color: var(--ink); }
+.stories-section .story-content h3 { color: var(--ink); font-size: 26px; line-height: 1.2; }
+.story-profile { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 14px; margin: 20px 0 24px; }
+.story-avatar { width: 48px; height: 48px; max-width: none; object-fit: cover; object-position: 54% 25%; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 1px #d4e1ec; }
+.story-author { display: block; color: var(--navy); font-size: 14px; font-weight: 800; line-height: 1.5; }
+.stories-section .story-profile p { color: var(--muted); font-size: 16px; line-height: 1.65; max-width: none; margin-top: 6px; }
+.stories-section .story-content .button { align-self: flex-end; margin-top: auto; border: 1px solid #c1d3e2; font-size: 14px; }
+.stories-section .story-content .button:hover { color: white; background: var(--navy); border-color: var(--navy); }
+@media (max-width: 767px) {
+  .audiences .section-description { font-size: 16px; }
+  .stories-section .story-card { min-height: 330px; }
+  .stories-section .story-content { padding: 24px; }
+  .stories-section .story-content h3 { font-size: 24px; }
+  .story-profile { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; margin-top: 18px; }
+  .story-avatar { width: 40px; height: 40px; }
+}
