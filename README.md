@@ -76,6 +76,8 @@ The local `.gitignore` excludes research, Figma browser profiles, export-only HT
 
 Nunito Sans, navy `#07407B`, orange `#F2571F`, a gradient through `#EC6A3A` to `#FF895F`, pale blue `#EDF5FC` and restrained teal `#167D8D`. Primary buttons use a darker orange for readable white labels.
 
+The final primary logo is the supplied `WorkXP Logo_Primary.svg`, copied unchanged to `assets/workxp-logo.svg`. Both homepage versions use it. The hero mark and favicon reuse the symbol paths and gradients from this final artwork.
+
 Nunito Sans license: `assets/nunito-sans-OFL.txt`. The main-version statistics use rounded outline icons in navy, orange and teal badges. The handshake and monitor are from Lucide (`assets/lucide-LICENSE.txt`); the globe reuses the site's existing SVG icon.
 
 The unmodified LinkedIn [in] mark in `assets/linkedin-in.png` comes from LinkedIn's [official brand download](https://brand.linkedin.com/downloads) (`LI-In-Bug.png`). It keeps its original colors and aspect ratio. LinkedIn logo © LinkedIn Corporation.
