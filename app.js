@@ -29,6 +29,7 @@ document.addEventListener('keydown', event => {
 window.matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
 
 const details = {
+  about: { kicker: "Better together", title: "About us", text: "WorkXP Europe brings together learners, NGOs and VET educators to create a real-world digital impact. WorkXp Europe runs 6-8 week remote Tech4Good sprints, where young people, NGOs and VET schools work together on real, social-impact digital projects." },
   "learner": {"kicker": "Build your portfolio", "title": "For Learners (16-30)", "image": "workxp3", "text": "Get real digital portfolio experience working on live charity projects - zero cost, inclusive, and fully remote.", "action": "Get Involved →"},
   "ngo": {"kicker": "Support your mission", "title": "For NGOs & Charities", "image": "charity-volunteers", "text": "Get free digital support - web, UX, communications - from mentored student squads.", "action": "Get Involved →"},
   "educator": {"kicker": "Connect your classroom", "title": "For VET Educators & Schools", "image": "workxp6", "text": "Bring practical. cross-border work experience to your students.", "action": "Get Involved →"},

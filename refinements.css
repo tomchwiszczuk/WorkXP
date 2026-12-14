@@ -79,3 +79,17 @@
   .story-profile { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; margin-top: 18px; }
   .story-avatar { width: 40px; height: 40px; }
 }
+
+/* New version: the about content replaces the process section on its navy surface. */
+.about-on-navy { padding-block: 104px; }
+.about-on-navy .about-copy .button { margin-top: 28px; }
+.footer-main { grid-template-columns: 1.1fr 1fr 1fr 1.55fr; }
+@media (min-width: 768px) and (max-width: 1099px) {
+  .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-europe { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .about-on-navy { padding-block: 65px; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
