@@ -63,8 +63,14 @@ for (const old of ['Your skills.', 'Real projects.', 'Lasting impact.', 'Your po
 assert(main.includes('<link rel="stylesheet" href="stats.css">'));
 assert(!alternative.includes('href="stats.css"'), 'The stats adjustment must only affect the main version');
 assert(!main.includes('class="goals-intro"'), 'The main stats grid still contains an empty column');
+// Case-study cards in the main version show their photo as a small avatar (stories layout, 3bc275f),
+// so those cards are compared by photograph only; every other image must match exactly.
+const storyCards = html => [...html.matchAll(/<article class="story-card(?: [^"]*)?">([\s\S]*?)<\/article>/g)].map(match => match[0]);
+const withoutStories = html => storyCards(html).reduce((rest, card) => rest.replace(card, ''), html);
 const imageTags = html => [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]).filter(tag => !tag.includes('assets/linkedin-in.png'));
-assert.deepEqual(imageTags(main), imageTags(alternative), 'Photographs or image attributes changed');
+const photo = tag => tag.match(/\bsrc="assets\/([^"]+?)(?:-small)?\.webp"/)?.[1];
+assert.deepEqual(imageTags(withoutStories(main)), imageTags(withoutStories(alternative)), 'Photographs or image attributes changed');
+assert.deepEqual(storyCards(main).map(card => imageTags(card).map(photo)), storyCards(alternative).map(card => imageTags(card).map(photo)), 'Case study photographs changed');
 for (const [name, filename] of [['index2', 'index2.html'], ['app2', 'app2.js'], ['styles', 'styles.css']]) {
   const bytes = await readFile(new URL(filename, root));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), baseline[name], `Preserved file changed: ${filename}`);
